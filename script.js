@@ -278,6 +278,31 @@ document.addEventListener("DOMContentLoaded", async function () {
         await checkLoginStatus()) {
         window.location.replace("index.html");
     }
+    // ===== EXPLORE RESOURCES AUTH CHECK =====
+const exploreButton = document.getElementById("exploreResourcesBtn");
+
+if (exploreButton) {
+    exploreButton.addEventListener("click", async function (e) {
+        e.preventDefault();
+
+        const client = getSupabaseClient();
+
+        if (!client) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        const { data, error } = await client.auth.getSession();
+
+        if (error || !data.session) {
+            alert("Please log in first to access Resources!");
+            window.location.href = "login.html";
+            return;
+        }
+
+        window.location.href = "resources.html";
+    });
+}
 });
 
 // Re-check access when returning to a cached page.
