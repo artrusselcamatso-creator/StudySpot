@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpot | Create Account</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+    <div class="auth-box">
+        <h1>StudySpot 📚</h1>
+        <h2>Create Account</h2>
+        <p>Register to get started!</p>
+
+        <form id="registerForm">
+            <input type="text" id="regName"
+                placeholder="Full Name" required>
+
+            <input type="text" id="regUsername"
+                placeholder="Username" required>
+
+            <input type="email" id="regEmail"
+                placeholder="Email Address" required>
+
+            <input type="password" id="regPassword"
+                placeholder="Password" minlength="6" required>
+
+            <input type="password" id="confirmPassword"
+                placeholder="Confirm Password" required>
+
+            <button type="login">Create Account</button>
+        </form>
+
+        <p>Already have an account?
+            <a href="login.html">Login Here</a>
+        </p>
+    </div>
+    
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

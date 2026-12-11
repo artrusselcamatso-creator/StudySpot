@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpot | Resources</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="resources-page">
+
+    <!-- HEADER -->
+    <header>
+        <h2>StudySpot 📚</h2>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="about us.html">ABOUT US</a>
+            <a href="resources.html" class="active">RESOURCES</a>
+            <a href="contact us.html">CONTACT US</a>
+            <a href="register.html">REGISTER</a>
+            <a href="login.html">LOGIN</a>
+            <button onclick="logout()">LOGOUT</button>
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="resources-hero">
+        <h1>Learning Resources 📚</h1>
+
+        <p>Explore, Learn, and Improve Your Knowledge!</p>
+
+        <p>
+            Discover educational lessons, study guides,
+            important notes, and practice activities
+            available directly in StudySpot.
+        </p>
+    </section>
+
+
+    <section class="content">
+
+<!-- RESOURCE SEARCH BAR -->
+<div class="resource-search">
+    <h2>🔎 Find Your Study Lesson</h2>
+
+    <p>Search for any subject or topic you want to study.</p>
+
+    <input
+        type="search"
+        id="resourceSearch"
+        placeholder="Search Mathematics, Science, HTML, Biology..."
+        aria-label="Search study lessons"
+    >
+
+    <p id="searchMessage"></p>
+</div>
+
+
+
+        <!-- MATHEMATICS -->
+        <h2 class="section-title">📐 Mathematics Lessons</h2>
+
+        <p class="section-description">
+            Improve your mathematical skills through
+            these basic lessons and examples.
+        </p>
+
+        <div class="cards">
+
+            <div class="card" onclick="openLesson('Basic Algebra')">
+                <h3>Basic Algebra</h3>
+                <p>Learn variables, equations, and solving algebraic problems.</p>
+                <button type="button">Start Learning →</button>
+            </div>
+
+            <div class="card" onclick="openLesson('Fractions')">
+                <h3>Fractions</h3>
+                <p>Learn numerator, denominator, addition and subtraction of fractions.</p>
+                <button type="button">Start Learning →</button>
+            </div>
+
+            <div class="card" onclick="openLesson('Geometry')">
+                <h3>Geometry</h3>
+                <p>Learn shapes, angles, area and perimeter.</p>
+                <button type="button">Start Learning →</button>
+            </div>
+
+        </div>
+
+        <!-- SCIENCE -->
+        <h2 class="section-title">🔬 Science Lessons</h2>
+
+        <p class="section-description">
+            Explore biology, chemistry, and physics through these study lessons.
+        </p>
+
+        <div class="cards">
+
+            <div class="card" onclick="openLesson('Biology')">
+                <h3>Biology</h3>
+                <p>Learn cells, organisms and human biology.</p>
+                <button type="button">Start Learning →</button>
+            </div>
+
+            <div class="card" onclick="openLesson('Chemistry')">
+                <h3>Chemistry</h3>
+                <p>Learn matter, atoms and chemical reactions.</p>
+                <button type="button">Start Learning →</button>
+            </div>
+
+            <div class="card" onclick="openLesson('Physics')">
+                <h3>Physics</h3>
+                <p>Learn force, motion and energy.</p>
+                <button type="button">Start Learning →</button>
+            </div>
+
+        </div>
+
+
+        <!-- ENGLISH -->
+        <h2 class="section-title">📖 English Study Guide</h2>
+
+        <p class="section-description">
+            Develop your communication skills
+            through English lessons.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Grammar</h3>
+
+                <p>
+                    Grammar provides rules for using words
+                    correctly in sentences.
+                </p>
+
+                <h4>Example:</h4>
+
+                <p>
+                    Incorrect: She go to school.
+                    <br>
+                    Correct: She goes to school.
+                </p>
+            </div>
+
+
+            <div class="card">
+                <h3>Parts of Speech</h3>
+
+                <p>
+                    Words are classified according
+                    to their functions in sentences.
+                </p>
+
+                <h4>Examples:</h4>
+
+                <p>
+                    Noun - Student
+                    <br>
+                    Verb - Read
+                    <br>
+                    Adjective - Beautiful
+                    <br>
+                    Adverb - Quickly
+                </p>
+            </div>
+
+
+            <div class="card">
+                <h3>Vocabulary</h3>
+
+                <p>
+                    Vocabulary refers to the words
+                    a person knows and uses.
+                </p>
+
+                <h4>New Words:</h4>
+
+                <p>
+                    Intelligent - Smart
+                    <br>
+                    Improve - Make better
+                    <br>
+                    Essential - Very important
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- COMPUTER STUDIES -->
+        <h2 class="section-title">💻 Computer Studies</h2>
+
+        <p class="section-description">
+            Learn basic computer concepts and
+            website development lessons.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>HTML Basics</h3>
+
+                <p>
+                    HTML stands for HyperText Markup Language.
+                    It is used to create the structure
+                    of web pages.
+                </p>
+
+                <h4>Example:</h4>
+
+                <p>
+                    &lt;h1&gt;Hello World&lt;/h1&gt;
+                    <br>
+                    &lt;p&gt;Welcome to StudySpot!&lt;/p&gt;
+                </p>
+            </div>
+
+
+            <div class="card">
+                <h3>CSS Basics</h3>
+
+                <p>
+                    CSS stands for Cascading Style Sheets.
+                    It controls the appearance and design
+                    of a website.
+                </p>
+
+                <h4>Example:</h4>
+
+                <p>
+                    color: blue;
+                    <br>
+                    background-color: white;
+                    <br>
+                    font-size: 20px;
+                </p>
+            </div>
+
+
+            <div class="card">
+                <h3>JavaScript Basics</h3>
+
+                <p>
+                    JavaScript makes websites interactive
+                    through functions, events, and actions.
+                </p>
+
+                <h4>Example:</h4>
+
+                <p>
+                    alert("Welcome to StudySpot!");
+                    <br>
+                    <strong>This displays a message.</strong>
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- GENERAL KNOWLEDGE -->
+        <h2 class="section-title">🌍 General Knowledge</h2>
+
+        <p class="section-description">
+            Discover useful facts and information
+            to expand your knowledge.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Geography</h3>
+
+                <p>
+                    Geography is the study of Earth's
+                    physical features, places, and people.
+                </p>
+
+                <h4>Did You Know?</h4>
+
+                <p>
+                    The Philippines is an archipelago
+                    located in Southeast Asia.
+                </p>
+            </div>
+
+
+            <div class="card">
+                <h3>History</h3>
+
+                <p>
+                    History studies past events,
+                    people, and civilizations.
+                </p>
+
+                <h4>Philippine History:</h4>
+
+                <p>
+                    The Philippines declared its
+                    independence on June 12, 1898.
+                </p>
+            </div>
+
+
+            <div class="card">
+                <h3>Technology</h3>
+
+                <p>
+                    Technology involves using scientific
+                    knowledge to create tools and solutions.
+                </p>
+
+                <h4>Examples:</h4>
+
+                <p>
+                    Computers, smartphones,
+                    artificial intelligence, and robotics.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- STUDY TIPS -->
+        <h2 class="section-title">⭐ Effective Study Tips</h2>
+
+        <div class="tips-box">
+
+            <ul>
+                <li>Create a daily study schedule.</li>
+                <li>Set clear learning goals.</li>
+                <li>Take notes while studying.</li>
+                <li>Review lessons regularly.</li>
+                <li>Avoid distractions while studying.</li>
+                <li>Take short breaks to refresh your mind.</li>
+                <li>Practice what you have learned.</li>
+                <li>Get enough sleep before examinations.</li>
+                <li>Ask questions whenever you do not understand.</li>
+                <li>Stay motivated and believe in yourself.</li>
+            </ul>
+
+        </div>
+
+
+        <!-- PRACTICE ACTIVITIES -->
+        <h2 class="section-title">✏️ Practice Questions</h2>
+
+        <p class="section-description">
+            Test your knowledge by answering
+            these basic questions.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Mathematics Quiz</h3>
+
+                <p>
+                    What is 15 + 25?
+                </p>
+
+                <p>
+                    A. 30
+                    <br>
+                    B. 40
+                    <br>
+                    C. 50
+                </p>
+
+                <h4>Correct Answer: B. 40</h4>
+            </div>
+
+
+            <div class="card">
+                <h3>Science Quiz</h3>
+
+                <p>
+                    What is the chemical formula
+                    of water?
+                </p>
+
+                <p>
+                    A. CO2
+                    <br>
+                    B. O2
+                    <br>
+                    C. H2O
+                </p>
+
+                <h4>Correct Answer: C. H2O</h4>
+            </div>
+
+
+            <div class="card">
+                <h3>Computer Quiz</h3>
+
+                <p>
+                    What does HTML stand for?
+                </p>
+
+                <p>
+                    A. HyperText Markup Language
+                    <br>
+                    B. HighText Machine Language
+                    <br>
+                    C. Hyper Transfer Main Link
+                </p>
+
+                <h4>Correct Answer: A</h4>
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>StudySpot 📚</h3>
+
+        <p>Learn Today, Succeed Tomorrow!</p>
+
+        <p>© 2026 StudySpot. All Rights Reserved.</p>
+
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="script.js"></script>
+
+<script>
+function openLesson(topic) {
+    window.location.href =
+        "study.html?topic=" + encodeURIComponent(topic);
+}
+</script>
+
+</body>
+</html>

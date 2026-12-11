@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpot | Study Lesson</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .study-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+        }
+
+        .study-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .study-card h2 {
+            margin-bottom: 15px;
+        }
+
+        .study-card p, .study-card li {
+            line-height: 1.8;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #lessonTitle {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        #lessonContent {
+            min-height: 250px;
+        }
+    </style>
+</head>
+
+<body class="resources-page">
+
+    <header>
+        <h2>StudySpot 📚</h2>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="about us.html">ABOUT US</a>
+            <a href="resources.html" class="active">RESOURCES</a>
+            <a href="contact us.html">CONTACT US</a>
+            <button onclick="logout()">LOGOUT</button>
+        </nav>
+    </header>
+
+    <main class="study-container">
+
+        <a href="resources.html" class="back-link">
+            ← Back to Resources
+        </a>
+
+        <h1 id="lessonTitle">Loading Lesson...</h1>
+
+        <div id="lessonContent"></div>
+
+        <a href="resources.html" class="back-link">
+            ← Search Another Lesson
+        </a>
+
+    </main>
+
+    <footer>
+        <h3>StudySpot 📚</h3>
+        <p>Learn Today, Succeed Tomorrow!</p>
+        <p>© 2026 StudySpot. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+        const lessons = {
+
+             "Basic Algebra": [
+        {
+            title: "Lesson 1: Introduction to Algebra",
+            intro: "Algebra is a branch of mathematics that uses letters and symbols to represent unknown numbers.",
+            explanation: "In algebra, letters such as x and y represent unknown values. These are called variables.",
+            example: "x + 5 = 10\nx = 10 - 5\nx = 5",
+            tip: "Remember that variables represent numbers that we need to find."
+        },
+
+        {
+            title: "Lesson 2: Solving Equations",
+            intro: "An equation is a mathematical statement that shows two expressions are equal.",
+            explanation: "To solve an equation, isolate the variable by performing the opposite operation.",
+            example: "x + 8 = 15\nx = 15 - 8\nAnswer: x = 7",
+            tip: "Always perform the same operation on both sides of an equation."
+        },
+
+        {
+            title: "Lesson 3: Algebraic Expressions",
+            intro: "An algebraic expression contains numbers, variables, and mathematical operations.",
+            explanation: "Terms can be combined when they have the same variables and exponents.",
+            example: "3x + 2x = 5x\n4a + 3a = 7a",
+            tip: "Identify like terms before combining them."
+        },
+
+        {
+            title: "Lesson 4: Practice Exercises",
+            intro: "Test your understanding of basic algebra.",
+            explanation: "Solve the following equations.",
+            example: "1. x + 4 = 12\n2. x - 3 = 7\n3. 2x = 20\n\nAnswers:\n1. x = 8\n2. x = 10\n3. x = 10",
+            tip: "Try solving the exercises first before checking the answers."
+        }
+    ],
+
+    "Fractions": [
+        {
+            title: "Lesson 1: Introduction to Fractions",
+            intro: "A fraction represents a part of a whole.",
+            explanation: "The numerator is the top number, while the denominator is the bottom number.",
+            example: "1/2 means one out of two equal parts.",
+            tip: "Remember the difference between numerator and denominator."
+        },
+
+        {
+            title: "Lesson 2: Adding Fractions",
+            intro: "Adding fractions means combining two or more fractional values.",
+            explanation: "When denominators are the same, add the numerators and keep the denominator.",
+            example: "1/4 + 2/4 = 3/4",
+            tip: "Check if the denominators are the same before adding."
+        },
+
+        {
+            title: "Lesson 3: Subtracting Fractions",
+            intro: "Subtracting fractions means finding the difference between two fractions.",
+            explanation: "For fractions with the same denominator, subtract the numerators.",
+            example: "3/5 - 1/5 = 2/5",
+            tip: "Keep the denominator unchanged when denominators are equal."
+        },
+
+        {
+            title: "Lesson 4: Practice Exercises",
+            intro: "Practice your fraction skills.",
+            explanation: "Answer the following:",
+            example: "1. 1/2 + 1/2 = ?\n2. 3/4 - 1/4 = ?\n\nAnswers:\n1. 1\n2. 2/4 or 1/2",
+            tip: "Simplify your answers whenever possible."
+        }
+    ],
+
+    "Geometry": [
+        {
+            title: "Lesson 1: Introduction to Geometry",
+            intro: "Geometry is the study of shapes, sizes, angles, and measurements.",
+            explanation: "Geometry helps us understand the properties of different shapes.",
+            example: "Square – 4 equal sides\nTriangle – 3 sides\nRectangle – 4 sides",
+            tip: "Learn to identify different geometric shapes."
+        },
+
+        {
+            title: "Lesson 2: Area and Perimeter",
+            intro: "Area measures the space inside a shape. Perimeter measures its boundary.",
+            explanation: "Different shapes have different formulas for calculating area and perimeter.",
+            example: "Rectangle:\nArea = Length × Width\nPerimeter = 2(L + W)\n\nExample: 5 × 4 = 20 square units",
+            tip: "Remember to include the correct units."
+        },
+
+        {
+            title: "Lesson 3: Angles",
+            intro: "An angle is formed when two lines or rays meet at a point.",
+            explanation: "Angles are measured in degrees.",
+            example: "Acute angle = less than 90°\nRight angle = 90°\nObtuse angle = greater than 90°",
+            tip: "Practice identifying angles using drawings."
+        }
+    ],
+
+    "Biology": [
+        {
+            title: "Lesson 1: Introduction to Biology",
+            intro: "Biology is the study of living organisms.",
+            explanation: "It includes the study of plants, animals, humans, and microorganisms.",
+            example: "Examples of living organisms:\nPlants\nAnimals\nHumans\nBacteria",
+            tip: "Understand the characteristics of living things."
+        },
+
+        {
+            title: "Lesson 2: Cell Structure",
+            intro: "Cells are the basic structural and functional units of life.",
+            explanation: "Cells contain different parts called organelles, each with specific functions.",
+            example: "Nucleus – controls cell activities.\nCell membrane – controls what enters and leaves.\nCytoplasm – contains cell components.",
+            tip: "Study the parts of a cell and their functions."
+        },
+
+        {
+            title: "Lesson 3: Photosynthesis",
+            intro: "Photosynthesis is the process by which plants make their own food.",
+            explanation: "Plants use sunlight, water, and carbon dioxide to produce glucose and oxygen.",
+            example: "Carbon dioxide + Water + Light → Glucose + Oxygen",
+            tip: "Remember that sunlight is essential for photosynthesis."
+        }
+    ],
+
+    "Chemistry": [
+        {
+            title: "Lesson 1: Introduction to Chemistry",
+            intro: "Chemistry is the study of matter and its properties.",
+            explanation: "Matter is anything that has mass and occupies space.",
+            example: "Examples of matter:\nWater\nAir\nWood\nMetal",
+            tip: "Identify examples of matter around you."
+        },
+
+        {
+            title: "Lesson 2: States of Matter",
+            intro: "Matter commonly exists in three states.",
+            explanation: "Solids have a fixed shape, liquids take the shape of their container, and gases spread out.",
+            example: "Solid – Ice\nLiquid – Water\nGas – Water vapor",
+            tip: "Understand how matter changes from one state to another."
+        },
+
+        {
+            title: "Lesson 3: Atoms and Elements",
+            intro: "Atoms are the basic building blocks of matter.",
+            explanation: "Elements are pure substances made of one type of atom.",
+            example: "Hydrogen – H\nOxygen – O\nCarbon – C",
+            tip: "Familiarize yourself with common chemical symbols."
+        }
+    ],
+
+    "Physics": [
+        {
+            title: "Lesson 1: Introduction to Physics",
+            intro: "Physics studies matter, energy, force, and motion.",
+            explanation: "Physics helps explain how objects move and interact.",
+            example: "Examples:\nGravity\nMotion\nElectricity\nEnergy",
+            tip: "Observe how physics applies to everyday activities."
+        },
+
+        {
+            title: "Lesson 2: Force and Motion",
+            intro: "Force is a push or pull that can change an object's motion.",
+            explanation: "Newton's Second Law describes the relationship between force, mass, and acceleration.",
+            example: "F = m × a\nMass = 5 kg\nAcceleration = 2 m/s²\nForce = 10 N",
+            tip: "Remember the formula F = ma."
+        },
+
+        {
+            title: "Lesson 3: Energy",
+            intro: "Energy is the ability to do work.",
+            explanation: "Energy exists in different forms, including kinetic, potential, thermal, and electrical energy.",
+            example: "Moving bicycle – Kinetic energy\nStored water – Potential energy",
+            tip: "Identify different forms of energy in your surroundings."
+        }
+    ],
+
+    "Grammar": [
+        {
+            title: "Lesson 1: Introduction to Grammar",
+            intro: "Grammar refers to the rules used to form correct sentences.",
+            explanation: "Good grammar helps people communicate clearly.",
+            example: "Incorrect: She go to school.\nCorrect: She goes to school.",
+            tip: "Always check your sentence structure."
+        },
+
+        {
+            title: "Lesson 2: Subject-Verb Agreement",
+            intro: "Subject-verb agreement means the subject and verb must agree in number.",
+            explanation: "Singular subjects usually use singular verbs, while plural subjects use plural verbs.",
+            example: "He plays basketball.\nThey play basketball.",
+            tip: "Identify whether your subject is singular or plural."
+        },
+
+        {
+            title: "Lesson 3: Sentence Construction",
+            intro: "A sentence expresses a complete thought.",
+            explanation: "A basic sentence usually contains a subject and a predicate.",
+            example: "The student studies.\nSubject: The student\nPredicate: studies",
+            tip: "Practice writing complete sentences."
+        }
+    ],
+
+    "Parts of Speech": [
+        {
+            title: "Lesson 1: Nouns and Pronouns",
+            intro: "Nouns name people, places, things, and ideas.",
+            explanation: "Pronouns are words used in place of nouns.",
+            example: "Noun: Maria\nPronoun: She\nNoun: School\nPronoun: It",
+            tip: "Identify nouns and pronouns in sentences."
+        },
+
+        {
+            title: "Lesson 2: Verbs and Adjectives",
+            intro: "Verbs express actions or states of being. Adjectives describe nouns.",
+            explanation: "These parts of speech help make sentences meaningful.",
+            example: "Verb: Run\nAdjective: Beautiful\nSentence: The beautiful girl runs.",
+            tip: "Find the action word and describing word in a sentence."
+        },
+
+        {
+            title: "Lesson 3: Adverbs",
+            intro: "Adverbs describe verbs, adjectives, or other adverbs.",
+            explanation: "They can describe how, when, or where an action happens.",
+            example: "She runs quickly.\nHe arrived early.",
+            tip: "Many adverbs end in -ly, but not all."
+        }
+    ],
+
+    "Vocabulary": [
+        {
+            title: "Lesson 1: Building Vocabulary",
+            intro: "Vocabulary refers to the words a person knows and uses.",
+            explanation: "Learning new words improves communication and comprehension.",
+            example: "Intelligent – Smart\nEssential – Important\nImprove – Make better",
+            tip: "Learn new words every day."
+        },
+
+        {
+            title: "Lesson 2: Synonyms and Antonyms",
+            intro: "Synonyms have similar meanings, while antonyms have opposite meanings.",
+            explanation: "These words help expand your vocabulary.",
+            example: "Happy – Joyful (Synonym)\nHot – Cold (Antonym)",
+            tip: "Practice finding similar and opposite words."
+        },
+
+        {
+            title: "Lesson 3: Using Words in Sentences",
+            intro: "Using new vocabulary in sentences helps you understand its meaning.",
+            explanation: "Always consider the context of a word.",
+            example: "Word: Essential\nSentence: Education is essential for learning.",
+            tip: "Create your own sentence for every new word."
+        }
+    ],
+
+    "HTML Basics": [
+        {
+            title: "Lesson 1: Introduction to HTML",
+            intro: "HTML stands for HyperText Markup Language.",
+            explanation: "HTML creates the structure and content of a webpage using tags.",
+            example: "<h1>Hello World</h1>\n<p>Welcome to StudySpot!</p>",
+            tip: "Practice using headings and paragraph tags."
+        },
+
+        {
+            title: "Lesson 2: HTML Elements",
+            intro: "HTML elements are the building blocks of webpages.",
+            explanation: "Elements usually consist of opening tags, content, and closing tags.",
+            example: "<p>This is a paragraph.</p>\n<h2>My Heading</h2>",
+            tip: "Always close tags when required."
+        },
+
+        {
+            title: "Lesson 3: HTML Links and Images",
+            intro: "Links connect webpages, while images display pictures.",
+            explanation: "The anchor tag creates links and the image tag displays pictures.",
+            example: '<a href="about.html">About Us</a>\n<img src="photo.jpg" alt="Photo">',
+            tip: "Always include descriptive alt text for images."
+        }
+    ],
+
+    "CSS Basics": [
+        {
+            title: "Lesson 1: Introduction to CSS",
+            intro: "CSS stands for Cascading Style Sheets.",
+            explanation: "CSS controls the appearance and layout of HTML elements.",
+            example: "h1 {\n  color: purple;\n  font-size: 30px;\n}",
+            tip: "Practice changing text colors and sizes."
+        },
+
+        {
+            title: "Lesson 2: CSS Selectors",
+            intro: "Selectors identify which HTML elements should receive styles.",
+            explanation: "Common selectors include element, class, and ID selectors.",
+            example: "p { color: blue; }\n.card { padding: 20px; }\n#header { background: purple; }",
+            tip: "Remember that classes use a dot and IDs use a hashtag."
+        },
+
+        {
+            title: "Lesson 3: CSS Backgrounds and Layout",
+            intro: "CSS can control backgrounds, spacing, and element positioning.",
+            explanation: "Properties like background-color, margin, padding, and display help organize webpages.",
+            example: "body {\n  background-color: lavender;\n}\n.card {\n  padding: 20px;\n  margin: 10px;\n}",
+            tip: "Experiment with different layouts."
+        }
+    ],
+
+    "JavaScript Basics": [
+        {
+            title: "Lesson 1: Introduction to JavaScript",
+            intro: "JavaScript makes webpages interactive.",
+            explanation: "It allows websites to respond to user actions.",
+            example: 'alert("Welcome to StudySpot!");',
+            tip: "Practice writing simple JavaScript commands."
+        },
+
+        {
+            title: "Lesson 2: Variables",
+            intro: "Variables store information in a program.",
+            explanation: "JavaScript uses let, const, and var to declare variables.",
+            example: 'let name = "Student";\nconst age = 20;\nconsole.log(name);',
+            tip: "Use let when a value may change and const when it should not be reassigned."
+        },
+
+        {
+            title: "Lesson 3: Functions and Events",
+            intro: "Functions are reusable blocks of code.",
+            explanation: "Events allow JavaScript to respond to actions such as clicking a button.",
+            example: 'function greet() {\n  alert("Hello!");\n}',
+            tip: "Practice connecting functions to button clicks."
+        }
+    ],
+
+    "Geography": [
+        {
+            title: "Lesson 1: Introduction to Geography",
+            intro: "Geography is the study of Earth's places and physical features.",
+            explanation: "It includes continents, oceans, mountains, and climate.",
+            example: "The Philippines is located in Southeast Asia.",
+            tip: "Use maps to study geographical locations."
+        },
+        {
+            title: "Lesson 2: Continents and Oceans",
+            intro: "Earth has seven continents and five commonly recognized oceans.",
+            explanation: "Continents are large landmasses, while oceans are large bodies of salt water.",
+            example: "Continents: Asia, Africa, North America, South America, Antarctica, Europe, Australia.",
+            tip: "Practice identifying continents on a world map."
+        },
+        {
+            title: "Lesson 3: Weather and Climate",
+            intro: "Weather describes short-term atmospheric conditions.",
+            explanation: "Climate describes the average weather patterns of a place over a long period.",
+            example: "Weather: Rainy today.\nClimate: Tropical climate.",
+            tip: "Understand the difference between weather and climate."
+        }
+    ],
+
+    "History": [
+        {
+            title: "Lesson 1: Introduction to History",
+            intro: "History is the study of past events and civilizations.",
+            explanation: "It helps us understand how people and societies developed.",
+            example: "Historical sources include documents, photographs, and artifacts.",
+            tip: "Study historical events in chronological order."
+        },
+        {
+            title: "Lesson 2: Philippine Independence",
+            intro: "The Philippines declared independence from Spain on June 12, 1898.",
+            explanation: "The declaration took place in Kawit, Cavite.",
+            example: "Date: June 12, 1898\nPlace: Kawit, Cavite",
+            tip: "Remember important dates and historical figures."
+        },
+        {
+            title: "Lesson 3: Historical Sources",
+            intro: "Historical sources provide information about the past.",
+            explanation: "Primary sources come from the period being studied. Secondary sources interpret or discuss historical events.",
+            example: "Primary: Original letters.\nSecondary: History textbooks.",
+            tip: "Learn how to distinguish primary and secondary sources."
+        }
+    ],
+
+    "Technology": [
+        {
+            title: "Lesson 1: Introduction to Technology",
+            intro: "Technology uses scientific knowledge to create tools and solutions.",
+            explanation: "It helps people communicate, work, and learn.",
+            example: "Computers, smartphones, and robotics.",
+            tip: "Study how technology helps solve everyday problems."
+        },
+        {
+            title: "Lesson 2: Computer Systems",
+            intro: "A computer system processes data to produce information.",
+            explanation: "It includes hardware and software.",
+            example: "Hardware: Keyboard, monitor, CPU.\nSoftware: Operating system and applications.",
+            tip: "Understand the difference between hardware and software."
+        },
+        {
+            title: "Lesson 3: Internet Safety",
+            intro: "Internet safety means protecting yourself and your information online.",
+            explanation: "Use strong passwords and avoid sharing sensitive information.",
+            example: "Use unique passwords and avoid suspicious links.",
+            tip: "Always think before sharing information online."
+        }
+    ]
+
+};
+// GET SELECTED SUBJECT
+const params = new URLSearchParams(window.location.search);
+const topic = params.get("topic");
+
+const title = document.getElementById("lessonTitle");
+const content = document.getElementById("lessonContent");
+
+let currentLesson = 0;
+const selectedLessons = lessons[topic];
+
+// DISPLAY LESSON
+function displayLesson() {
+
+    if (!selectedLessons) {
+        title.textContent = "Lesson Not Found";
+        content.textContent = "Please return to Resources.";
+        return;
+    }
+
+    const lesson = selectedLessons[currentLesson];
+
+    title.textContent = "📚 " + topic;
+    content.innerHTML = "";
+
+    const sections = [
+        ["Introduction", lesson.intro],
+        ["Lesson Explanation", lesson.explanation],
+        ["Examples / Important Notes", lesson.example],
+        ["Study Tip", lesson.tip]
+    ];
+
+    sections.forEach(([heading, text]) => {
+        const card = document.createElement("div");
+        card.className = "study-card";
+
+        const h2 = document.createElement("h2");
+        h2.textContent = heading;
+
+        const p = document.createElement("p");
+        p.style.whiteSpace = "pre-line";
+        p.textContent = text;
+
+        card.append(h2, p);
+        content.appendChild(card);
+    });
+
+    // LESSON COUNTER
+    const counter = document.createElement("p");
+    counter.textContent =
+        "Lesson " + (currentLesson + 1) +
+        " of " + selectedLessons.length;
+
+    content.appendChild(counter);
+
+    // NAVIGATION BUTTONS
+    const navigation = document.createElement("div");
+
+    navigation.style.display = "flex";
+    navigation.style.justifyContent = "space-between";
+    navigation.style.gap = "10px";
+    navigation.style.marginTop = "20px";
+
+    const previous = document.createElement("button");
+    previous.textContent = "← Previous Lesson";
+    previous.disabled = currentLesson === 0;
+
+    previous.onclick = function() {
+        if (currentLesson > 0) {
+            currentLesson--;
+            displayLesson();
+        }
+    };
+
+    const next = document.createElement("button");
+
+    next.textContent =
+        currentLesson === selectedLessons.length - 1
+        ? "Finish Lessons"
+        : "Next Lesson →";
+
+    next.onclick = function() {
+        if (currentLesson < selectedLessons.length - 1) {
+            currentLesson++;
+            displayLesson();
+        } else {
+            alert("Congratulations! You completed " + topic + "!");
+        }
+    };
+
+    navigation.append(previous, next);
+    content.appendChild(navigation);
+}
+
+// START
+displayLesson();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
