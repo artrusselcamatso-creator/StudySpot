@@ -285,7 +285,7 @@ window.addEventListener("pageshow", async function () {
     await checkLoginStatus();
     await protectResourcesPage();
 });
-});
+
 
 // ===== RESOURCE SEARCH FUNCTION =====
 const resourceSearch = document.getElementById("resourceSearch");
