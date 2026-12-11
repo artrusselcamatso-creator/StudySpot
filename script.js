@@ -233,6 +233,7 @@ async function checkLoginStatus() {
 }
 
 // ===== PROTECT RESOURCES PAGE =====
+
 async function protectResourcesPage() {
     const currentPage = decodeURIComponent(
         window.location.pathname.split("/").pop() || "index.html"
@@ -240,13 +241,31 @@ async function protectResourcesPage() {
 
     if (currentPage !== "resources.html") return;
 
-    const loggedIn = await checkLoginStatus();
+    const client = getSupabaseClient();
 
-    if (!loggedIn) {
-        alert("Please log in first to access Resources!");
+    if (!client) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    try {
+        const { data, error } = await client.auth.getSession();
+
+        if (error || !data.session) {
+            clearCurrentUser();
+            alert("Please log in first to access Resources!");
+            window.location.replace("login.html");
+            return;
+        }
+
+        setCurrentUser(data.session.user);
+
+    } catch (error) {
+        clearCurrentUser();
         window.location.replace("login.html");
     }
 }
+
 
 // ===== RUN AUTH CHECKS =====
 document.addEventListener("DOMContentLoaded", async function () {
@@ -261,9 +280,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 });
 
-// Re-check session when the user returns to the page.
-window.addEventListener("pageshow", function () {
-    checkLoginStatus();
+// Re-check access when returning to a cached page.
+window.addEventListener("pageshow", async function () {
+    await checkLoginStatus();
+    await protectResourcesPage();
 });
 
 // ===== RESOURCE SEARCH FUNCTION =====
