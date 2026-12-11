@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,8 +8,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-   
+
     <header>
         <h2>StudySpot 📚</h2>
         <nav>
@@ -16,15 +16,18 @@
             <a href="about us.html">ABOUT US</a>
             <a href="resources.html">RESOURCES</a>
             <a href="contact us.html">CONTACT US</a>
-             <a href="register.html">REGISTER</a>
+            <a href="register.html">REGISTER</a>
             <a href="login.html">LOGIN</a>
             <button onclick="logout()">LOGOUT</button>
         </nav>
     </header>
+
     <section class="hero">
         <h1>Welcome to StudySpot!</h1>
+        <p id="welcomeUser"></p>
         <p>Your Learning Journey Starts Here.</p>
         <p>Learn, Explore, and Achieve Your Goals.</p>
+
         <a href="resources.html" class="hero-btn">
             Explore Resources
         </a>
@@ -34,13 +37,10 @@
         <p>© 2026 StudySpot. All Rights Reserved.</p>
     </footer>
 
- 
-<script>
-document.getElementById("welcomeUser").textContent =
-    "Welcome, " + sessionStorage.getItem("currentUser") + "!";
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-<script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+
 </body>
 </html>
+
